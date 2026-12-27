@@ -5,7 +5,7 @@ from ml.preprocessing.data_preprocessing import DataPreprocessing
 from ml.training.train_test_split import DataSplitter
 from ml.training.model_trainer import ModelTrainer
 from ml.evaluation.model_evaluation import ModelEvaluation
-
+from ml.evaluation.cross_validation import ModelCrossValidation
 
 data_ingestion = DataIngestion()
 df = data_ingestion.load_data()
@@ -26,6 +26,14 @@ preprocessor = data_preprocessing.create_preprocessor()
 data_splitter = DataSplitter(X, y)
 
 X_train, X_test, y_train, y_test = data_splitter.split_data()
+
+cross_validation = ModelCrossValidation(
+    X_train,
+    y_train,
+    preprocessor
+)
+
+cv_results = cross_validation.evaluate_models()
 
 # Fit preprocessing only on training data
 X_train_processed = preprocessor.fit_transform(X_train)
