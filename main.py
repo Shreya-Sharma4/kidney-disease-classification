@@ -128,3 +128,14 @@ voting_evaluation = ModelEvaluation(
 )
 
 voting_accuracy = voting_evaluation.evaluate_model()
+
+stacking_model = model_trainer.train_stacking_ensemble()
+
+stacking_evaluation = ModelEvaluation(
+    stacking_model,
+    X_test_processed,
+    y_test,
+    "Stacking Ensemble"
+)
+
+stacking_accuracy = stacking_evaluation.evaluate_model()

@@ -10,6 +10,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.svm import SVC
 from xgboost import XGBClassifier
 from sklearn.ensemble import VotingClassifier
+from sklearn.ensemble import StackingClassifier
 
 
 class ModelTrainer:
@@ -192,4 +193,42 @@ class ModelTrainer:
 
         except Exception as e:
             logger.exception("Error during Voting Ensemble training")
+            raise CustomException(e, sys) from e
+
+
+    def train_stacking_ensemble(self):
+
+        try:
+            logger.info("Starting Stacking Ensemble training")
+
+            models = [
+                ("lr", LogisticRegression(max_iter=1000, random_state=42)),
+                ("knn", KNeighborsClassifier(n_neighbors=5)),
+                ("nb", GaussianNB()),
+                ("dt", DecisionTreeClassifier(random_state=42)),
+                ("rf", RandomForestClassifier(n_estimators=100, random_state=42)),
+                ("svm", SVC(kernel="rbf", probability=True, random_state=42)),
+                ("xgb", XGBClassifier(
+                    n_estimators=100,
+                    learning_rate=0.1,
+                    max_depth=3,
+                    random_state=42,
+                    eval_metric="logloss"
+                ))
+            ]
+
+            model = StackingClassifier(
+                estimators=models,
+                final_estimator=LogisticRegression(max_iter=1000),
+                cv=5
+            )
+
+            model.fit(self.X_train, self.y_train)
+
+            logger.info("Stacking Ensemble training completed successfully")
+
+            return model
+
+        except Exception as e:
+            logger.exception("Error during Stacking Ensemble training")
             raise CustomException(e, sys) from e
