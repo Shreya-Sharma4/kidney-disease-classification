@@ -6,6 +6,8 @@ from ml.training.train_test_split import DataSplitter
 from ml.training.model_trainer import ModelTrainer
 from ml.evaluation.model_evaluation import ModelEvaluation
 from ml.evaluation.cross_validation import ModelCrossValidation
+from ml.evaluation.model_comparison import ModelComparison
+
 
 data_ingestion = DataIngestion()
 df = data_ingestion.load_data()
@@ -147,3 +149,27 @@ stacking_evaluation = ModelEvaluation(
 )
 
 stacking_accuracy = stacking_evaluation.evaluate_model()
+
+models = {
+    "Logistic Regression": logistic_model,
+    "KNN": knn_model,
+    "Naive Bayes": naive_bayes_model,
+    "Decision Tree": decision_tree_model,
+    "Random Forest": random_forest_model,
+    "SVM": svm_model,
+    "XGBoost": xgboost_model,
+    "Voting Ensemble": voting_model,
+    "Stacking Ensemble": stacking_model
+}
+
+model_comparison = ModelComparison(
+    models,
+    X_train,
+    X_test,
+    y_train,
+    y_test,
+    preprocessor,
+    cv_results
+)
+
+comparison_results = model_comparison.compare_models()
