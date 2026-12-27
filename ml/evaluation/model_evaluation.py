@@ -12,29 +12,33 @@ from ml.exception import CustomException
 
 class ModelEvaluation:
 
-    def __init__(self, model, X_test, y_test):
+    def __init__(self, model, X_test, y_test, model_name):
         self.model = model
         self.X_test = X_test
         self.y_test = y_test
+        self.model_name = model_name
 
     def evaluate_model(self):
 
         try:
-            logger.info("Starting Logistic Regression evaluation")
+            logger.info(f"Starting {self.model_name} evaluation")
 
             y_pred = self.model.predict(self.X_test)
 
             accuracy = accuracy_score(self.y_test, y_pred)
             confusion = confusion_matrix(self.y_test, y_pred)
+
             report = classification_report(
                 self.y_test,
                 y_pred,
                 target_names=["Not CKD", "CKD"]
             )
 
-            logger.info(f"Logistic Regression Accuracy: {accuracy:.4f}")
+            logger.info(
+                f"{self.model_name} Accuracy: {accuracy:.4f}"
+            )
 
-            print("\n--- Logistic Regression Evaluation ---")
+            print(f"\n--- {self.model_name} Evaluation ---")
             print(f"Accuracy: {accuracy * 100:.2f}%")
             print("\nConfusion Matrix:")
             print(confusion)
@@ -44,5 +48,7 @@ class ModelEvaluation:
             return accuracy
 
         except Exception as e:
-            logger.exception("Error during model evaluation")
+            logger.exception(
+                f"Error during {self.model_name} evaluation"
+            )
             raise CustomException(e, sys) from e

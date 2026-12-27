@@ -4,7 +4,7 @@ from sklearn.linear_model import LogisticRegression
 from ml.logger import logger
 from ml.exception import CustomException
 from sklearn.neighbors import KNeighborsClassifier
-
+from sklearn.naive_bayes import GaussianNB
 
 class ModelTrainer:
 
@@ -51,4 +51,22 @@ class ModelTrainer:
 
         except Exception as e:
             logger.exception("Error during KNN training")
+            raise CustomException(e, sys) from e
+
+
+    def train_naive_bayes(self):
+
+        try:
+            logger.info("Starting Naive Bayes training")
+
+            model = GaussianNB()
+
+            model.fit(self.X_train, self.y_train)
+
+            logger.info("Naive Bayes training completed successfully")
+
+            return model
+
+        except Exception as e:
+            logger.exception("Error during Naive Bayes training")
             raise CustomException(e, sys) from e

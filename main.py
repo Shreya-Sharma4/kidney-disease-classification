@@ -41,7 +41,8 @@ logistic_model = model_trainer.train_logistic_regression()
 model_evaluation = ModelEvaluation(
     logistic_model,
     X_test_processed,
-    y_test
+    y_test,
+    "Logistic Regression"
 )
 
 logistic_accuracy = model_evaluation.evaluate_model()
@@ -52,9 +53,20 @@ knn_model = model_trainer.train_knn()
 knn_evaluation = ModelEvaluation(
     knn_model,
     X_test_processed,
-    y_test
+    y_test,
+    "KNN"
 )
 
 knn_accuracy = knn_evaluation.evaluate_model()
 
 
+naive_bayes_model = model_trainer.train_naive_bayes()
+
+naive_bayes_evaluation = ModelEvaluation(
+    naive_bayes_model,
+    X_test_processed,
+    y_test,
+    "Naive Bayes"
+)
+
+naive_bayes_accuracy = naive_bayes_evaluation.evaluate_model()
