@@ -1,9 +1,9 @@
 
 import sys
 from sklearn.linear_model import LogisticRegression
-
 from ml.logger import logger
 from ml.exception import CustomException
+from sklearn.neighbors import KNeighborsClassifier
 
 
 class ModelTrainer:
@@ -32,3 +32,23 @@ class ModelTrainer:
             logger.exception("Error during Logistic Regression training")
             raise CustomException(e, sys) from e
 
+    def train_knn(self):
+
+        try:
+            logger.info("Starting KNN training")
+
+            model = KNeighborsClassifier(
+                n_neighbors=5,
+                metric="minkowski",
+                p=2
+            )
+
+            model.fit(self.X_train, self.y_train)
+
+            logger.info("KNN training completed successfully")
+
+            return model
+
+        except Exception as e:
+            logger.exception("Error during KNN training")
+            raise CustomException(e, sys) from e

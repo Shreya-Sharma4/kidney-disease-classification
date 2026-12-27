@@ -47,6 +47,14 @@ model_evaluation = ModelEvaluation(
 logistic_accuracy = model_evaluation.evaluate_model()
 
 
+knn_model = model_trainer.train_knn()
 
+knn_evaluation = ModelEvaluation(
+    knn_model,
+    X_test_processed,
+    y_test
+)
+
+knn_accuracy = knn_evaluation.evaluate_model()
 
 
