@@ -3,7 +3,8 @@ from ml.eda.analysis import EDA
 from ml.preprocessing.feature_engineering import FeatureEngineering
 from ml.preprocessing.data_preprocessing import DataPreprocessing
 from ml.training.train_test_split import DataSplitter
-
+from ml.training.model_trainer import ModelTrainer
+from ml.evaluation.model_evaluation import ModelEvaluation
 
 
 data_ingestion = DataIngestion()
@@ -30,3 +31,22 @@ X_train, X_test, y_train, y_test = data_splitter.split_data()
 X_train_processed = preprocessor.fit_transform(X_train)
 
 X_test_processed = preprocessor.transform(X_test)
+
+
+model_trainer = ModelTrainer(X_train_processed, y_train)
+
+logistic_model = model_trainer.train_logistic_regression()
+
+
+model_evaluation = ModelEvaluation(
+    logistic_model,
+    X_test_processed,
+    y_test
+)
+
+logistic_accuracy = model_evaluation.evaluate_model()
+
+
+
+
+
