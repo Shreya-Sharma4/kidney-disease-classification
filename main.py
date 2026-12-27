@@ -82,3 +82,13 @@ decision_tree_evaluation = ModelEvaluation(
 
 decision_tree_accuracy = decision_tree_evaluation.evaluate_model()
 
+random_forest_model = model_trainer.train_random_forest()
+
+random_forest_evaluation = ModelEvaluation(
+    random_forest_model,
+    X_test_processed,
+    y_test,
+    "Random Forest"
+)
+
+random_forest_accuracy = random_forest_evaluation.evaluate_model()
