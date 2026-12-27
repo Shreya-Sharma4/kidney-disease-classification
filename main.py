@@ -92,3 +92,15 @@ random_forest_evaluation = ModelEvaluation(
 )
 
 random_forest_accuracy = random_forest_evaluation.evaluate_model()
+
+svm_model = model_trainer.train_svm()
+
+svm_evaluation = ModelEvaluation(
+    svm_model,
+    X_test_processed,
+    y_test,
+    "SVM"
+)
+
+svm_accuracy = svm_evaluation.evaluate_model()
+

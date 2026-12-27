@@ -7,6 +7,8 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.naive_bayes import GaussianNB
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.svm import SVC
+
 
 class ModelTrainer:
 
@@ -110,4 +112,23 @@ class ModelTrainer:
 
         except Exception as e:
             logger.exception("Error during Random Forest training")
+            raise CustomException(e, sys) from e
+
+    def train_svm(self):
+        try:
+            logger.info("Starting SVM training")
+
+            model = SVC(
+                kernel="rbf",
+                random_state=42
+            )
+
+            model.fit(self.X_train, self.y_train)
+
+            logger.info("SVM training completed successfully")
+
+            return model
+
+        except Exception as e:
+            logger.exception("Error during SVM training")
             raise CustomException(e, sys) from e
