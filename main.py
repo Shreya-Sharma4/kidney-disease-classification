@@ -104,3 +104,15 @@ svm_evaluation = ModelEvaluation(
 
 svm_accuracy = svm_evaluation.evaluate_model()
 
+
+
+xgboost_model = model_trainer.train_xgboost()
+
+xgboost_evaluation = ModelEvaluation(
+    xgboost_model,
+    X_test_processed,
+    y_test,
+    "XGBoost"
+)
+
+xgboost_accuracy = xgboost_evaluation.evaluate_model()

@@ -8,6 +8,7 @@ from sklearn.naive_bayes import GaussianNB
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.svm import SVC
+from xgboost import XGBClassifier
 
 
 class ModelTrainer:
@@ -131,4 +132,27 @@ class ModelTrainer:
 
         except Exception as e:
             logger.exception("Error during SVM training")
+            raise CustomException(e, sys) from e
+
+    def train_xgboost(self):
+
+        try:
+            logger.info("Starting XGBoost training")
+
+            model = XGBClassifier(
+                n_estimators=100,
+                learning_rate=0.1,
+                max_depth=3,
+                random_state=42,
+                eval_metric="logloss"
+            )
+
+            model.fit(self.X_train, self.y_train)
+
+            logger.info("XGBoost training completed successfully")
+
+            return model
+
+        except Exception as e:
+            logger.exception("Error during XGBoost training")
             raise CustomException(e, sys) from e
