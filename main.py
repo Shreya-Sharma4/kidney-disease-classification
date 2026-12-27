@@ -116,3 +116,15 @@ xgboost_evaluation = ModelEvaluation(
 )
 
 xgboost_accuracy = xgboost_evaluation.evaluate_model()
+
+
+voting_model = model_trainer.train_voting_ensemble()
+
+voting_evaluation = ModelEvaluation(
+    voting_model,
+    X_test_processed,
+    y_test,
+    "Voting Ensemble"
+)
+
+voting_accuracy = voting_evaluation.evaluate_model()
