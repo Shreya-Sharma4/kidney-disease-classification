@@ -5,6 +5,7 @@ from ml.logger import logger
 from ml.exception import CustomException
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.naive_bayes import GaussianNB
+from sklearn.tree import DecisionTreeClassifier
 
 class ModelTrainer:
 
@@ -69,4 +70,23 @@ class ModelTrainer:
 
         except Exception as e:
             logger.exception("Error during Naive Bayes training")
+            raise CustomException(e, sys) from e
+
+    def train_decision_tree(self):
+
+        try:
+            logger.info("Starting Decision Tree training")
+
+            model = DecisionTreeClassifier(
+                random_state=42
+            )
+
+            model.fit(self.X_train, self.y_train)
+
+            logger.info("Decision Tree training completed successfully")
+
+            return model
+
+        except Exception as e:
+            logger.exception("Error during Decision Tree training")
             raise CustomException(e, sys) from e

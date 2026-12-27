@@ -70,3 +70,15 @@ naive_bayes_evaluation = ModelEvaluation(
 )
 
 naive_bayes_accuracy = naive_bayes_evaluation.evaluate_model()
+
+decision_tree_model = model_trainer.train_decision_tree()
+
+decision_tree_evaluation = ModelEvaluation(
+    decision_tree_model,
+    X_test_processed,
+    y_test,
+    "Decision Tree"
+)
+
+decision_tree_accuracy = decision_tree_evaluation.evaluate_model()
+
