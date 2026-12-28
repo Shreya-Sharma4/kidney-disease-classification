@@ -7,7 +7,7 @@ from ml.training.model_trainer import ModelTrainer
 from ml.evaluation.model_evaluation import ModelEvaluation
 from ml.evaluation.cross_validation import ModelCrossValidation
 from ml.evaluation.model_comparison import ModelComparison
-
+from ml.model_saving.model_saver import ModelSaver
 
 data_ingestion = DataIngestion()
 df = data_ingestion.load_data()
@@ -173,3 +173,7 @@ model_comparison = ModelComparison(
 )
 
 comparison_results = model_comparison.compare_models()
+
+# Save all trained models and preprocessing pipeline
+model_saver = ModelSaver(models, preprocessor)
+saved_paths = model_saver.save_models()
